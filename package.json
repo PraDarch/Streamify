@@ -1,0 +1,16 @@
+{
+  "name": "streamify",
+  "version": "1.0.0",
+  "description": "A Spotify-inspired web music player",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/index.html",
+    "dev": "live-server --port=3000 --open=/index.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

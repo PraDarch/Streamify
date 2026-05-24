@@ -42,12 +42,19 @@ async function getSongs(folder) {
 
     songs.forEach((encodedSong, idx) => {
         const displayName = cleanName(decodeURIComponent(encodedSong));
+        let title = displayName;
+        let artist = 'Streamify';
+        if (displayName.includes(' - ')) {
+            const parts = displayName.split(' - ');
+            artist = parts[0].trim();
+            title = parts[1].trim();
+        }
         songUL.innerHTML += `
             <li data-index="${idx}">
                 <img class="invert" width="34" src="img/music.svg" alt="">
                 <div class="info">
-                    <div class="song-title">${displayName}</div>
-                    <div class="song-artist">Streamify</div>
+                    <div class="song-title">${title}</div>
+                    <div class="song-artist">${artist}</div>
                 </div>
                 <div class="playnow">
                     <span>Play Now</span>
